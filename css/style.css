@@ -1347,3 +1347,100 @@ overflow: hidden;
   }
 
 }
+
+/* ===== Layout & Logo 手機版微調 ===== */
+@media (max-width: 800px) {
+
+  /* Layout：三張卡片統一寬度 */
+  .project-track[data-category-group="layout"] .project-card {
+    flex: 0 0 68vw !important;
+    width: 68vw !important;
+    min-width: 68vw !important;
+    max-width: 68vw !important;
+    box-sizing: border-box;
+  }
+
+  /* Layout：圖片統一尺寸 */
+  .project-track[data-category-group="layout"] .project-card .project-image {
+    display: block;
+    width: 100% !important;
+    height: 220px !important;
+    aspect-ratio: auto !important;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  .project-track[data-category-group="layout"] .project-card .project-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    padding: 0;
+  }
+
+  /* Layout：標題與年份對齊 */
+  .project-track[data-category-group="layout"] .project-meta {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    align-items: end !important;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .project-track[data-category-group="layout"] .project-meta h3 {
+    font-size: 15px !important;
+    line-height: 1.45;
+  }
+
+  .project-track[data-category-group="layout"] .project-year {
+    margin: 0 !important;
+    transform: none !important;
+    align-self: end;
+    white-space: nowrap;
+  }
+
+  /* Logo：圖片與卡片保持置中 */
+  .project-track[data-category-group="logo"] .project-card {
+    flex: 0 0 52vw !important;
+    width: 52vw !important;
+    min-width: 52vw !important;
+    max-width: 52vw !important;
+  }
+
+  .project-track[data-category-group="logo"] .project-image {
+    width: 46vw !important;
+    max-width: 190px;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    margin: 0 auto;
+    border-radius: 50%;
+  }
+
+  .project-track[data-category-group="logo"] .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+  }
+
+  /* Logo：年份對齊圖片右側 */
+  .project-track[data-category-group="logo"] .project-meta {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    width: 46vw !important;
+    max-width: 190px;
+    margin: 12px auto 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    align-items: end !important;
+    gap: 6px;
+  }
+
+  .project-track[data-category-group="logo"] .project-year {
+    margin: 0 !important;
+    padding: 0 !important;
+    transform: none !important;
+    justify-self: end;
+    text-align: right;
+  }
+
+}
