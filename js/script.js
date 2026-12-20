@@ -389,12 +389,27 @@ orbitCrystals.forEach(crystal => {
 const menuBtn=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav-links');
 menuBtn.addEventListener('click',()=>{const isOpen=menuBtn.getAttribute('aria-expanded')==='true';menuBtn.setAttribute('aria-expanded',String(!isOpen));nav.classList.toggle('open',!isOpen)});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false')}));
-// Active navigation state while scrolling
-const sections=[...document.querySelectorAll('main section[id]')];
-const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){document.querySelectorAll('.nav-link').forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}})},{rootMargin:'-35% 0px -55% 0px'});
-sections.forEach(section=>observer.observe(section));
-// Horizontal wheel scrolling + scroll hints
 
+// Active navigation state while scrolling
+const sections = [...document.querySelectorAll('main section[id]')];
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.toggle(
+          'active',
+          link.getAttribute('href') === '#' + entry.target.id
+        );
+      });
+    }
+  });
+}, { rootMargin: '-35% 0px -55% 0px' });
+
+sections.forEach(section => observer.observe(section));
+
+
+// Horizontal wheel scrolling + scroll hints
 const horizontalTracks = document.querySelectorAll('.project-track');
 
 horizontalTracks.forEach(track => {
@@ -404,70 +419,91 @@ horizontalTracks.forEach(track => {
   const row = track.closest('.project-row');
   const hint = row?.querySelector('.scroll-hint');
 
-    function updateHint() {
-  if (!hint || !row) return;
+  function updateHint() {
+    if (!hint || !row) return;
 
-  const maxMove = Math.max(
-    0,
-    track.scrollWidth - row.clientWidth
-  );
-
-  const rect = row.getBoundingClientRect();
-
-  // 只有作品區域經過畫面中央時才顯示
-  const screenMiddle = window.innerHeight / 2;
-
-  const isInView =
-    rect.top <= screenMiddle &&
-    rect.bottom >= screenMiddle;
-
-  // 滑到最右側就隱藏
-  const isAtEnd =
-    currentX >= maxMove - 2 || maxMove <= 0;
-
-  hint.classList.toggle(
-    'show',
-    (category === 'layout' || category === 'logo') &&
-    isInView &&
-    !isAtEnd
-  );
-  }
-
-  track.addEventListener('wheel', event => {
-    const container = row || track.parentElement;
     const maxMove = Math.max(
       0,
-      track.scrollWidth - container.clientWidth
+      track.scrollWidth - row.clientWidth
     );
 
-    if (maxMove <= 0) return;
+    const rect = row.getBoundingClientRect();
+    const screenMiddle = window.innerHeight / 2;
 
-    const delta = event.deltaY !== 0 ? event.deltaY : event.deltaX;
+    const isInView =
+      rect.top <= screenMiddle &&
+      rect.bottom >= screenMiddle;
 
-    const canMoveRight = currentX < maxMove;
-    const canMoveLeft = currentX > 0;
+    const isAtEnd =
+      currentX >= maxMove - 2 || maxMove <= 0;
 
-    if (
-      (delta > 0 && canMoveRight) ||
-      (delta < 0 && canMoveLeft)
-    ) {
-      event.preventDefault();
+    hint.classList.toggle(
+      'show',
+      (category === 'layout' || category === 'logo') &&
+      isInView &&
+      !isAtEnd
+    );
+  }
 
-      currentX = Math.max(
+  // 桌機保留原本滑鼠滾輪操作
+  if (window.matchMedia('(min-width: 801px)').matches) {
+    track.addEventListener('wheel', event => {
+      const container = row || track.parentElement;
+
+      const maxMove = Math.max(
         0,
-        Math.min(maxMove, currentX + delta)
+        track.scrollWidth - container.clientWidth
       );
 
-      track.style.transform = `translateX(-${currentX}px)`;
+      if (maxMove <= 0) return;
 
-      updateHint();
-    }
-  }, { passive: false });
+      const delta =
+        event.deltaY !== 0 ? event.deltaY : event.deltaX;
+
+      const canMoveRight = currentX < maxMove;
+      const canMoveLeft = currentX > 0;
+
+      if (
+        (delta > 0 && canMoveRight) ||
+        (delta < 0 && canMoveLeft)
+      ) {
+        event.preventDefault();
+
+        currentX = Math.max(
+          0,
+          Math.min(maxMove, currentX + delta)
+        );
+
+        track.style.transform = `translateX(-${currentX}px)`;
+
+        updateHint();
+      }
+    }, { passive: false });
+  }
 
   window.addEventListener('scroll', updateHint);
   window.addEventListener('resize', updateHint);
 
   updateHint();
+});
+
+
+// ABOUT 導覽跳轉位置
+document.querySelectorAll('a[href="#about"]').forEach(link => {
+  link.addEventListener('click', e => {
+    e.preventDefault();
+
+    const aboutSection = document.querySelector('#about');
+
+    const targetPosition =
+      aboutSection.getBoundingClientRect().top +
+      window.scrollY + 100;
+
+    window.scrollTo({
+      top: targetPosition,
+      behavior: 'smooth'
+    });
+  });
 });
 // ABOUT 導覽跳轉位置
 document.querySelectorAll('a[href="#about"]').forEach(link => {
