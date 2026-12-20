@@ -1070,3 +1070,61 @@ overflow: hidden;
   }
 
 }
+
+/* ===== 手機版標題與作品尺寸 ===== */
+@media (max-width: 800px) {
+
+  /* 一、修正 MY WORK 等區塊標題 */
+  .work-heading,
+  .about-heading {
+    display: block !important;
+    position: relative;
+    height: auto;
+    min-height: 0;
+    overflow: visible !important;
+    padding: 40px 0 30px;
+  }
+
+  .work-heading h2,
+  .about-heading h2 {
+    display: block !important;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    overflow: visible !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    font-size: clamp(48px, 13vw, 76px) !important;
+    line-height: 1.1 !important;
+  }
+
+  /* 二、作品圖片縮小 */
+  .project-track .project-card {
+    flex: 0 0 65vw !important;
+    width: 65vw !important;
+    min-width: 65vw !important;
+    max-width: 65vw !important;
+  }
+
+  /* 三、Poster 圖片維持直式比例 */
+  .project-track[data-category-group="poster"] .project-card {
+    flex: 0 0 52vw !important;
+    width: 52vw !important;
+    min-width: 52vw !important;
+    max-width: 52vw !important;
+  }
+
+  /* 四、圖片完整顯示 */
+  .project-card .project-image {
+    width: 100%;
+    height: auto;
+  }
+
+  .project-card .project-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+}
