@@ -24,7 +24,6 @@
   flex-direction:column;
   gap:90px;
 overflow: hidden;
-scroll-margin-top: 500px;
 }
 
 .project-track{
@@ -806,4 +805,241 @@ scroll-margin-top: 500px;
   .crystal-orbit {
     display: none;
   }
+}
+
+/* ===== 手機版使用調整 ===== */
+@media (max-width: 800px) {
+
+  /* 作品牆改成原生左右滑動 */
+  .project-track {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    transform: none !important;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+    padding-bottom: 8px;
+  }
+
+  .project-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 一般作品卡片 */
+  .project-track .project-card {
+    flex: 0 0 78vw;
+    width: 78vw;
+    min-width: 0;
+  }
+
+  /* 海報也改成適合手機的尺寸 */
+  .project-track[data-category-group="poster"] .project-card {
+    flex: 0 0 78vw;
+    width: 78vw;
+  }
+
+  .project-track[data-category-group="poster"] .project-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 297 / 420;
+  }
+
+  /* LOGO 卡片 */
+  .project-track[data-category-group="logo"] .project-card {
+    flex: 0 0 65vw;
+    width: 65vw;
+  }
+
+  .project-track[data-category-group="logo"] .project-image {
+    width: min(52vw, 240px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .project-track[data-category-group="logo"] .project-year {
+    margin-right: 0;
+  }
+
+  /* 隱藏手機不需要的滑動提示 */
+  .scroll-hint {
+    display: none !important;
+  }
+
+  /* 避免標題超出螢幕 */
+  .about-heading h2,
+  .work-heading h2 {
+    font-size: clamp(58px, 17vw, 88px);
+    max-width: 100%;
+  }
+
+  .contact h2 {
+    font-size: clamp(38px, 11vw, 64px);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .about-text,
+  .work-intro {
+    overflow-wrap: break-word;
+  }
+
+  /* 手機版作品介紹視窗 */
+  .modal-panel {
+    width: 94vw;
+    height: auto;
+    max-height: 92dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .modal-content {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    gap: 12px;
+  }
+
+  .modal-image {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+  }
+
+  .modal-image-stage {
+    width: 100%;
+    height: min(42dvh, 380px);
+    min-height: 220px;
+  }
+
+  .modal-image-stage #modalImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .modal-info {
+    position: static;
+    left: auto;
+    top: auto;
+    width: 100%;
+    min-width: 0;
+    padding: 24px 20px;
+  }
+
+  .modal-info h2 {
+    font-size: clamp(23px, 7vw, 30px);
+    overflow-wrap: anywhere;
+  }
+
+  .modal-info p {
+    font-size: 12px;
+    line-height: 2;
+  }
+
+  .project-prev,
+  .project-next {
+    position: fixed;
+    top: 45%;
+    width: 34px;
+    height: 48px;
+    font-size: 34px;
+  }
+
+  .project-prev {
+    left: 0;
+  }
+
+  .project-next {
+    right: 0;
+  }
+}
+
+/* ===== 手機版：恢復網頁滑動與作品牆 ===== */
+@media (max-width: 800px) {
+
+  /* 1. 恢復整個網頁的上下滑動 */
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    touch-action: pan-y;
+  }
+
+  /* 2. 作品區不要限制手機版的垂直頁面 */
+  .project-grid {
+    overflow: visible;
+  }
+
+  /* 3. 作品列改成可以用手指左右滑動 */
+  .project-row {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .project-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 4. 作品軌道保持原始寬度，不要擠壓卡片 */
+  .project-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    overflow: visible;
+    transform: none !important;
+  }
+
+  /* 5. 一般作品卡片 */
+  .project-track .project-card {
+    flex: 0 0 78vw !important;
+    width: 78vw !important;
+    max-width: 78vw !important;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+
+  /* 6. POSTER：恢復正常海報比例 */
+  .project-track[data-category-group="poster"] .project-card {
+    flex: 0 0 78vw !important;
+    width: 78vw !important;
+    max-width: 78vw !important;
+  }
+
+  .project-track[data-category-group="poster"] .project-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 297 / 420;
+    object-fit: cover;
+  }
+
+  /* 7. 避免作品文字直排 */
+  .project-card,
+  .project-card * {
+    writing-mode: horizontal-tb;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  /* 8. LOGO 作品維持較小的卡片 */
+  .project-track[data-category-group="logo"] .project-card {
+    flex: 0 0 65vw !important;
+    width: 65vw !important;
+    max-width: 65vw !important;
+  }
+
 }
