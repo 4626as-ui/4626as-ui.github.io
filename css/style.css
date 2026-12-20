@@ -89,7 +89,7 @@ overflow: hidden;
 .project-track .project-tall .project-image,
 .project-track .project-wide .project-image{
   height:clamp(280px,35vw,440px);
-}project-card{min-width:0;transition:opacity .25s,transform .25s}.project-card.hidden{display:none}.project-open{width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}.project-image{height:clamp(220px,31vw,440px);position:relative;overflow:hidden;background:#181b24}.project-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}.project-open:hover .project-image img{transform:scale(1.045)}.image-light,
+}.project-card{min-width:0;transition:opacity .25s,transform .25s}.project-card.hidden{display:none}.project-open{width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}.project-image{height:clamp(220px,31vw,440px);position:relative;overflow:hidden;background:#181b24}.project-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}.project-open:hover .project-image img{transform:scale(1.045)}.image-light,
 .image-purple,
 .image-dark{
   background:transparent;
