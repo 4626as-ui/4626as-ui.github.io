@@ -1043,3 +1043,30 @@ overflow: hidden;
   }
 
 }
+
+/* ===== 手機首頁標題修正 ===== */
+@media (max-width: 800px) {
+
+  .hero,
+  .hero-content {
+    width: 100%;
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  .hero-title {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(64px, 17vw, 110px);
+    white-space: nowrap;
+    letter-spacing: -0.06em;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .hero-title span {
+    white-space: nowrap;
+  }
+
+}
