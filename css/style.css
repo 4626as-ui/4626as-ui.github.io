@@ -1128,3 +1128,222 @@ overflow: hidden;
   }
 
 }
+
+/* ===== MOBILE FINAL OVERRIDE ===== */
+@media (max-width: 800px) {
+
+  /* 1. 首頁 PORTFOLIO 完整顯示在同一行 */
+  .hero-title {
+    display: flex;
+    flex-direction: row !important;
+    flex-wrap: nowrap;
+    align-items: baseline;
+    width: 100%;
+    font-size: clamp(40px, 12vw, 82px) !important;
+    line-height: 1 !important;
+    letter-spacing: -0.08em;
+    white-space: nowrap;
+  }
+
+  .hero-title > span {
+    display: inline-block;
+    white-space: nowrap;
+  }
+
+  .title-outline {
+    padding-left: 0 !important;
+    -webkit-text-stroke: 1px #f4f4f1;
+  }
+
+  .hero-title-wrap {
+    width: 100%;
+    overflow: visible;
+  }
+
+  /* 2. About Me 內文恢復正常直向排列 */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 26px;
+    width: 100%;
+  }
+
+  .about-heading,
+  .about-copy {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .about-heading h2 {
+    font-size: clamp(58px, 17vw, 88px) !important;
+    line-height: 0.95 !important;
+  }
+
+  .about-text {
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: break-word;
+  }
+
+  /* 3. MY WORK 標題完整顯示 */
+  .work-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    width: 100%;
+    padding: 42px 0 30px;
+    overflow: visible;
+  }
+
+  .work-heading > div {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .work-heading h2 {
+    font-size: clamp(48px, 13vw, 78px) !important;
+    line-height: 1 !important;
+    white-space: nowrap;
+  }
+
+  .work-intro {
+    margin: 0;
+    font-size: 11px;
+    line-height: 1.9;
+  }
+
+  /* 4. 外層作品列負責左右滑動 */
+  .project-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 42px;
+    overflow: visible !important;
+    width: 100%;
+  }
+
+  .project-row {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+  }
+
+  .project-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* 5. 內層軌道不再重複建立滑動區 */
+  .project-row > .project-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+    overflow: visible;
+    gap: 18px;
+    transform: none !important;
+  }
+
+  /* Layout 卡片 */
+  .project-track[data-category-group="layout"] .project-card {
+    flex: 0 0 64vw !important;
+    width: 64vw !important;
+    min-width: 0;
+  }
+
+  /* 6. Poster 直接在 project-grid 裡，所以由自己負責滑動 */
+  .project-grid > .project-track[data-category-group="poster"] {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    gap: 18px;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    scrollbar-width: none;
+    transform: none !important;
+  }
+
+  .project-grid > .project-track[data-category-group="poster"]::-webkit-scrollbar {
+    display: none;
+  }
+
+  .project-track[data-category-group="poster"] .project-card {
+    flex: 0 0 54vw !important;
+    width: 54vw !important;
+    min-width: 0;
+  }
+
+  .project-track[data-category-group="poster"] .project-image {
+    width: 100%;
+    height: auto !important;
+    aspect-ratio: 297 / 420;
+    overflow: hidden;
+  }
+
+  .project-track[data-category-group="poster"] .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* 7. Logo 卡片 */
+  .project-track[data-category-group="logo"] .project-card {
+    flex: 0 0 52vw !important;
+    width: 52vw !important;
+    min-width: 0;
+  }
+
+  .project-track[data-category-group="logo"] .project-image {
+    width: 44vw !important;
+    max-width: 200px;
+    height: auto !important;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    border-radius: 50%;
+  }
+
+  /* 8. 作品圖片尺寸與文字排列 */
+  .project-card .project-open {
+    width: 100%;
+  }
+
+  .project-card .project-image {
+    width: 100%;
+    height: clamp(180px, 55vw, 260px);
+  }
+
+  .project-card .project-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 8px;
+    width: 100%;
+    padding-top: 12px;
+  }
+
+  .project-meta h3 {
+    font-size: 15px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .project-type {
+    font-size: 7px;
+    line-height: 1.5;
+  }
+
+  .project-year {
+    white-space: nowrap;
+    font-size: 9px;
+  }
+
+}
