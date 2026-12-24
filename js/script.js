@@ -308,8 +308,7 @@ window.scrollTo({
 const orbitCrystals = document.querySelectorAll('.orbit-crystal');
 
 
-
-/* ===== CRYSTAL ORBIT & MOBILE FLOATING ANIMATION ===== */
+/* ===== CRYSTAL ORBIT DEPTH ANIMATION ===== */
 
 (() => {
   const stage = document.querySelector('.orbit-stage');
@@ -322,37 +321,11 @@ const orbitCrystals = document.querySelectorAll('.orbit-crystal');
   const tilt = -23 * Math.PI / 180;
   const startTime = performance.now();
 
-  // 手機版水晶位置：分散在標題周圍
-  const mobilePositions = [
-    { x: 7, y: 42 },
-    { x: 91, y: 23 },
-    { x: 84, y: 88 }
-  ];
-
   function animateCrystals(now) {
-
-    // 手機版：固定分散位置，搭配 CSS 漂浮動畫
-    if (window.matchMedia('(max-width: 800px)').matches) {
-
-      crystals.forEach((crystal, index) => {
-        const position = mobilePositions[index];
-
-        crystal.style.left = `${position.x}%`;
-        crystal.style.top = `${position.y}%`;
-        crystal.style.transform = 'translate(-50%, -50%)';
-        crystal.style.zIndex = '4';
-        crystal.style.opacity = '1';
-      });
-
-      requestAnimationFrame(animateCrystals);
-      return;
-    }
-
-    // 桌機版：保留原本橢圓軌道動畫
+    // 直接讀取 CSS 軌道線的實際尺寸
     const ringWidth = ring.offsetWidth;
     const ringHeight = ring.offsetHeight;
-    const border =
-      parseFloat(getComputedStyle(ring).borderTopWidth) || 0;
+    const border = parseFloat(getComputedStyle(ring).borderTopWidth) || 0;
 
     const rx = (ringWidth - border) / 2;
     const ry = (ringHeight - border) / 2;
@@ -366,15 +339,18 @@ const orbitCrystals = document.querySelectorAll('.orbit-crystal');
     crystals.forEach((crystal, index) => {
       const angle = rotation + index * Math.PI * 2 / 3;
 
+      // 沿著軌道線的橢圓移動
       const localX = rx * Math.cos(angle);
       const localY = ry * Math.sin(angle);
 
+      // 與 CSS 軌道保持相同的 -23 度傾斜
       const x =
         cx + localX * Math.cos(tilt) - localY * Math.sin(tilt);
 
       const y =
         cy + localX * Math.sin(tilt) + localY * Math.cos(tilt);
 
+      // 以橢圓上半部、下半部判斷前後景
       const depth = Math.sin(angle);
       const front = depth > 0;
 
