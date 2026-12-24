@@ -89,7 +89,7 @@ overflow: hidden;
 .project-track .project-tall .project-image,
 .project-track .project-wide .project-image{
   height:clamp(280px,35vw,440px);
-}.project-card{min-width:0;transition:opacity .25s,transform .25s}.project-card.hidden{display:none}.project-open{width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}.project-image{height:clamp(220px,31vw,440px);position:relative;overflow:hidden;background:#181b24}.project-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}.project-open:hover .project-image img{transform:scale(1.045)}.image-light,
+}project-card{min-width:0;transition:opacity .25s,transform .25s}.project-card.hidden{display:none}.project-open{width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}.project-image{height:clamp(220px,31vw,440px);position:relative;overflow:hidden;background:#181b24}.project-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),filter .4s}.project-open:hover .project-image img{transform:scale(1.045)}.image-light,
 .image-purple,
 .image-dark{
   background:transparent;
@@ -1443,72 +1443,4 @@ overflow: hidden;
     text-align: right;
   }
 
-}
-
-
-
-/* ===== MOBILE CRYSTAL ORBIT FIX ===== */
-
-@media (max-width: 800px) {
-
-  .hero-title-wrap {
-    position: relative;
-  }
-
-  .crystal-orbit {
-    display: block !important;
-    position: absolute;
-
-    width: 100%;
-    height: 390px;
-
-    left: 50%;
-    top: 65px;
-
-    /* 清除桌機版的偏移 */
-    margin-left: 0;
-    margin-top: 0;
-
-    transform: translateX(-50%);
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  .orbit-stage {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-  }
-
-  .orbit-ring {
-    display: block !important;
-    position: absolute;
-
-    width: 92%;
-    height: 58%;
-    left: 4%;
-    top: 21%;
-  }
-
-  .orbit-crystals {
-    position: absolute;
-    inset: 0;
-  }
-
-  .orbit-crystal {
-    width: 58px;
-    height: 76px;
-    pointer-events: auto;
-  }
-
-  .crystal-shape {
-    width: 38px;
-    height: 54px;
-  }
-
-  .crystal-label {
-    font-size: 7px;
-    opacity: 1;
-  }
 }
