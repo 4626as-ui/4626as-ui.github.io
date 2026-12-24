@@ -5,11 +5,11 @@ const projectData = {
     type: 'LAYOUT DESIGN / 01',
     year: '2025',
     images: [
-      'assets/images/core-aesthetics-01.png',
-      'assets/images/core-aesthetics-02.png',
-      'assets/images/core-aesthetics-03.png',
-      'assets/images/core-aesthetics-04.png',
-      'assets/images/core-aesthetics-05.png'
+      'assets/images/core-aesthetics-01.webp',
+      'assets/images/core-aesthetics-02.webp',
+      'assets/images/core-aesthetics-03.webp',
+      'assets/images/core-aesthetics-04.webp',
+      'assets/images/core-aesthetics-05.webp'
     ],
     description: '《核類美學》是一本以當代核類美學為主題的圖文書，收錄夢核、末日核、金魚核等風格，並依視覺特色分為四大主題：「夢幻與超現實」、「奇幻與神話」、「暗黑與極端」及「自然與液態」。編排運用留白、錯落圖文、滿版影像與局部拼貼，呈現不同美學的視覺個性，透過影像與版面的轉換，營造各具特色的氛圍與閱讀體驗。'
   },
@@ -19,10 +19,10 @@ const projectData = {
     type: 'LAYOUT DESIGN / 02',
     year: '2026',
     images: [
-      'assets/images/still-thinking-01.png',
-      'assets/images/still-thinking-02.png',
-      'assets/images/still-thinking-03.png',
-      'assets/images/still-thinking-04.png'
+      'assets/images/still-thinking-01.webp',
+      'assets/images/still-thinking-02.webp',
+      'assets/images/still-thinking-03.webp',
+      'assets/images/still-thinking-04.webp'
     ],
     description: '《每一天都好想吃》是一本以苗栗在地美食為主題的個人食記，透過影像與文字記錄喜愛的店家、料理與用餐氛圍，收藏日常中的美食記憶。封面以明亮橘色搭配粗體字，展現書名直率活潑的語氣；內頁運用大面積留白、料理攝影與手繪塗鴉，營造輕鬆、隨性且富有生活感的飲食日記風格。'
   },
@@ -32,10 +32,10 @@ const projectData = {
     type: 'LAYOUT DESIGN / 03',
     year: '2025',
     images: [
-      'assets/images/divine-01.png',
-      'assets/images/divine-02.png',
-      'assets/images/divine-03.png',
-      'assets/images/divine-04.png'
+      'assets/images/divine-01.webp',
+      'assets/images/divine-02.webp',
+      'assets/images/divine-03.webp',
+      'assets/images/divine-04.webp'
     ],
     description: '這是我為自創香水品牌 DIVINE 設計的三折頁廣告，以黑白為主調，結合手繪羽翼、眼睛與心形圖像，融入宗教意象，營造神祕且富有儀式感的氛圍。結構上沿羽翼輪廓裁切兩側摺頁，使展開時如同翅膀展開。內頁運用襯線字體、大面積留白與暖色香氛攝影，呈現品牌資訊，柔化黑白對比，展現神祕與優雅的視覺風格。'
   },
@@ -76,7 +76,7 @@ const projectData = {
     title: 'CBMK',
     type: 'LOGO DESIGN / 01',
     year: '2025',
-    images: ['assets/images/cbmk-01.png'],
+    images: ['assets/images/cbmk-01.webp'],
     description: '個人識別標誌設計。'
   },
 
@@ -84,7 +84,7 @@ const projectData = {
     title: 'DIVINE',
     type: 'LOGO DESIGN / 02',
     year: '2025',
-    images: ['assets/images/divine-logo-01.png'],
+    images: ['assets/images/divine-logo-01.webp'],
     description: '這是為自創香水品牌 DIVINE 設計的標誌，以眼睛置於心形中央，搭配向兩側延展的多層羽翼，呼應品牌名稱所蘊含的神聖意象。上方細緻的手繪線條與下方厚重、帶有弧度的字標形成對比，營造神祕且鮮明的品牌視覺風格。'
   },
 
@@ -92,7 +92,7 @@ const projectData = {
     title: 'MCU',
     type: 'LOGO DESIGN / 03',
     year: '2025',
-    images: ['assets/images/mcu-01.png'],
+    images: ['assets/images/mcu-01.webp'],
     description: '以「MCU」為主體設計字標，將俐落的塗鴉字形融入飛濺的水花，並延伸字母 U 的末端，轉化為鯨魚造型，使字母筆畫與水流輪廓自然銜接。整體運用由淺至深的藍色漸層，搭配白色高光，營造字標自水面躍出的動態感。'
   },
 
@@ -100,7 +100,7 @@ const projectData = {
     title: 'MCU × SDGs',
     type: 'LOGO DESIGN / 04',
     year: '2025',
-    images: ['assets/images/mcu-sdgs-01.png'],
+    images: ['assets/images/mcu-sdgs-01.webp'],
     description: '以「MCU」與「SDGs」為主體，將字母沿弧線排列並向兩側延伸，勾勒出鯨魚尾巴的輪廓。中央以紅色凸顯「U」與「S」，組成代表「我們」的英文單字「US」，象徵人與人之間的連結，以及共同生活在同一個地球上的關係。下方搭配標語「Leave no one behind.」，傳達永續發展中不讓任何人掉隊的核心理念。'
   },
 
@@ -108,7 +108,7 @@ const projectData = {
     title: 'Select',
     type: 'LOGO DESIGN / 05',
     year: '2025',
-    images: ['assets/images/select-01.png'],
+    images: ['assets/images/select-01.webp'],
     description: '以美式選物店為發想設計店家Logo，活潑且富有街頭感的美式塗鴉風格。'
   },
 
@@ -116,7 +116,7 @@ const projectData = {
     title: 'Sanli',
     type: 'LOGO DESIGN / 06',
     year: '2025',
-    images: ['assets/images/sanli-01.png'],
+    images: ['assets/images/sanli-01.webp'],
     description: '以女裝店為發想設計 Logo，將縫紉元素融入字標，讓細線從左側針孔出發，穿梭於「Sanli」（取自「仙女」的台語諧音）字母之間，並延伸至字標外側。字尾進一步結合服裝人台輪廓，搭配暖棕色調與縫線細節，呈現溫暖、細膩且富有手作感的品牌形象。'
   },
 
@@ -124,7 +124,7 @@ const projectData = {
     title: 'SPEED',
     type: 'LOGO DESIGN / 07',
     year: '2025',
-    images: ['assets/images/speed-01.png'],
+    images: ['assets/images/speed-01.webp'],
     description: '以速度感為概念的標誌設計。'
   },
 
@@ -132,7 +132,7 @@ const projectData = {
     title: 'AIR',
     type: 'LOGO DESIGN / 08',
     year: '2025',
-    images: ['assets/images/air-01.png'],
+    images: ['assets/images/air-01.webp'],
     description: '以航空公司為發想設計 Logo，將「AIR」三個字母融入下方雲朵輪廓，使品牌名稱與圖形自然結合。透過兩道斜向留白穿過雲層，將視線延伸至上方的飛鳥剪影，營造飛鳥穿越雲層、向上飛行的動態意象。'
   }
 };
